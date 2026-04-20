@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dalme Drink - Bolhas Aromáticas para Bares</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: rgba(18, 18, 18, 0.98);
+      --accent: #f5c600;
+      --accent2: #1ed760;
+      --text: #f4f4f4;
+      --muted: #b5b5b5;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(245, 198, 0, 0.08), transparent 25%),
+                  linear-gradient(180deg, #050505 0%, #101010 100%);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      line-height: 1.03;
+    }
+
+    .hero-card p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .video-frame {
+      margin-top: 18px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .price-box {
+      margin-top: 20px;
+      padding: 22px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      text-align: center;
+    }
+
+    .price-old {
+      color: #ff7676;
+      text-decoration: line-through;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .price-new {
+      margin: 0;
+      font-size: 2.7rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .price-note {
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #f5c600, #d69e00);
+      color: #111;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 18px 0;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .section {
+      margin-top: 20px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .list li::before {
+      content: "✓";
+      color: var(--accent2);
+      font-weight: 700;
+      min-width: 18px;
+      display: inline-flex;
+    }
+
+    details {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 16px 18px;
+      list-style: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    summary::marker {
+      display: none;
+    }
+
+    details p {
+      margin: 0;
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .trust-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .trust-card {
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+      background: rgba(255,255,255,0.04);
+      text-align: center;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 60px;
+      height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      z-index: 99;
+    }
+
+    .whatsapp-float img {
+      width: 28px;
+      height: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <div class="brand-title">DALME TECNOLOGIA & INOVAÇÃO</div>
+    </div>
+
+    <section class="hero-card">
+      <h1>Transforme drinks e pratos em experiências</h1>
+      <p>Bolhas aromáticas premium para bares, restaurantes e coquetelarias. Surpreenda clientes com aroma, visual e exclusividade em cada pedido.</p>
+
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+
+      <div class="price-box">
+        <span class="price-old">R$ 1.250,00</span>
+        <span class="price-new">R$ 779,00</span>
+        <div class="price-note">à vista PIX</div>
+        <a class="btn-primary" href="https://wa.me/55SEUNUMERO?text=Quero%20comprar%20o%20kit%20Dalme%20Drink">COMPRAR AGORA</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Por que bares e restaurantes escolhem Dalme Drink?</div>
+      <ul class="list">
+        <li>Aumenta o ticket médio com um diferencial sensorial.</li>
+        <li>Cria um momento de espetáculo para o cliente.</li>
+        <li>Fácil de usar pela equipe e pronto para servir.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">O que você recebe</div>
+      <div class="card">
+        <strong>Kit completo para bolhas aromáticas</strong>
+        <p>1x Pistola aromática Dalme + 1x Fluido para bolhas + 1x Cápsula aromática.</p>
+      </div>
+      <div class="card">
+        <strong>Rendimento profissional</strong>
+        <p>Mais de 800 bolhas por refil e aromas naturais seguros para driks e pratos.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Insumos extras</div>
+      <ul class="list">
+        <li>Fluido para bolhas — R$ 35,00</li>
+        <li>Cápsulas aromáticas — rende até 2.000 bolhas</li>
+        <li>Acessórios premium: FoodBubble, FoamBubble e LED Bolha Color</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Dúvidas frequentes</div>
+      <details>
+        <summary>Quanto tempo recebo minha pistola aromática?</summary>
+        <p>Enviamos normalmente em até 2 dias úteis para todo o Brasil.</p>
+      </details>
+      <details>
+        <summary>As bolhas são tóxicas?</summary>
+        <p>Não. Fórmula atóxica, de origem vegetal e segura para bebidas e alimentos.</p>
+      </details>
+      <details>
+        <summary>Como compro os insumos?</summary>
+        <p>Você compra diretamente com nossa equipe após a primeira venda ou pelo WhatsApp.</p>
+      </details>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Compra segura</div>
+      <div class="trust-grid">
+        <div class="trust-card">Pagamento seguro</div>
+        <div class="trust-card">Suporte via WhatsApp</div>
+        <div class="trust-card">Garantia de satisfação</div>
+      </div>
+    </section>
+  </div>
+
+  <a class="whatsapp-float" href="https://wa.me/55SEUNUMERO?text=Quero%20mais%20informações%20sobre%20Dalme%20Drink" target="_blank" rel="noopener">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+  </a>
+</body>
+</html>
